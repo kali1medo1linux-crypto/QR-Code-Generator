@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR code Generator</title>
+    <link rel="stylesheet" href="style.css" >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Playwrite+AU+VIC+Guides&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <p>Enter yourtext or URL</p>
+        <input type="text" placeholder="Text or URL" id="qrText">
+
+        <div id="img-box">
+            <img src="" id="qrimage">
+        </div>
+        <button onclick="generate()"> Generate QR Code </button> 
+    </div>
+    <script>
+        let imgBox = document.getElementById("img-box");
+        let qrImage = document.getElementById("qrimage");
+        let qrText = document.getElementById("qrText");
+        function generate(){
+            if (qrText.value.length > 0){
+                qrImage.src ="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + qrText.value;
+                imgBox.classList.add("show-img");
+            }
+        
+        }
+        
+       
+       
+       
+
+       
+        
+    </script>
+    
+</body>
+</html>
